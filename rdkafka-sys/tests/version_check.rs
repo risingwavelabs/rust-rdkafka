@@ -16,4 +16,9 @@ fn check_version() {
     println!("librdkafka version: {}", librdkafka_version);
 
     assert_eq!(cargo_version, &librdkafka_version);
+    assert_eq!(
+        unsafe { rdkafka_sys::rd_kafka_version() },
+        rdkafka_sys::RD_KAFKA_VERSION,
+        "generated bindings must match the bundled native library"
+    );
 }
